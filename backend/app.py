@@ -33,3 +33,5 @@ def get_events():
         """
     )
     events = cursor.fetchall()
+    cursor.close()
+    return jsonify(events)
