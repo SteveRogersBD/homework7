@@ -1,5 +1,4 @@
 -- SECTION 1: Create the database and categories table
--- Run this section, then take Screenshot 1.
 
 CREATE DATABASE IF NOT EXISTS campus_events_db;
 USE campus_events_db;
@@ -8,11 +7,10 @@ CREATE TABLE IF NOT EXISTS categories (
     category_id INT NOT NULL AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
     PRIMARY KEY (category_id)
-) ENGINE=InnoDB;
+);
 
 
 -- SECTION 2: Add and show at least 3 categories
--- Run this section, then take Screenshot 2.
 
 INSERT INTO categories (name)
 VALUES
@@ -25,7 +23,6 @@ ORDER BY category_id;
 
 
 -- SECTION 3: Create the events table and show its structure
--- Run this section, then take Screenshot 3.
 
 CREATE TABLE IF NOT EXISTS events (
     event_id INT NOT NULL AUTO_INCREMENT,
@@ -36,13 +33,12 @@ CREATE TABLE IF NOT EXISTS events (
     CONSTRAINT fk_events_categories
         FOREIGN KEY (category_id)
         REFERENCES categories(category_id)
-) ENGINE=InnoDB;
+);
 
 SHOW CREATE TABLE events;
 
 
 -- SECTION 4: Add and show the first 5 events
--- Run this section, then take Screenshot 4.
 
 INSERT INTO events (event_name, event_date, category_id)
 SELECT 'CS Club Project Showcase', '2026-12-10', category_id
@@ -70,8 +66,6 @@ ORDER BY event_id;
 
 
 -- SECTION 5: Join events to categories
--- Run this section, then take Screenshot 5.
--- The result includes the category name, not just its ID.
 
 SELECT
     e.event_id,
@@ -84,9 +78,7 @@ JOIN categories AS c
 ORDER BY e.event_date, e.event_id;
 
 
--- SECTION 6: Run ONLY after the React page shows the original 5 events.
--- This adds the new event for the full-stack change test.
--- Then rerun the JOIN above and take Screenshot 11.
+-- SECTION 6: This adds the new event for the full-stack change test.
 
 INSERT INTO events (event_name, event_date, category_id)
 SELECT 'Spring Coding Workshop', '2027-02-05', category_id
