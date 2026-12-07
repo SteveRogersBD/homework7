@@ -10,7 +10,7 @@ CORS(app)
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="1234",
+    password=os.getenv("MYSQL_PASSWORD", "YOUR_PASSWORD"),
     database="campus_events_db",
 )
 print("Connected to MySQL!")
